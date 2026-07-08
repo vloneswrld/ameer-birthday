@@ -1,0 +1,261 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #020207;
+  color: white;
+  font-family: Georgia, serif;
+  overflow: hidden;
+}
+
+.page {
+  display: none;
+  width: 100vw;
+  height: 100vh;
+}
+
+.page.active {
+  display: flex;
+}
+
+#intro {
+  justify-content: center;
+  align-items: center;
+  background:
+    radial-gradient(circle at top, rgba(90,90,130,.25), transparent 40%),
+    linear-gradient(180deg, #03030a, #000);
+}
+
+.intro-card, .minute-box, .ending-card {
+  text-align: center;
+  padding: 40px;
+  max-width: 800px;
+  animation: fadeUp 1.5s ease;
+}
+
+.tiny {
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  opacity: .5;
+  font-size: 13px;
+}
+
+h1 {
+  font-size: 58px;
+  margin: 10px 0;
+  text-shadow: 0 0 25px rgba(255,255,255,.25);
+}
+
+p {
+  font-size: 22px;
+  line-height: 1.6;
+}
+
+button {
+  margin-top: 25px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.6);
+  color: white;
+  padding: 15px 38px;
+  border-radius: 999px;
+  font-size: 18px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: .3s;
+}
+
+button:hover {
+  background: white;
+  color: black;
+  transform: scale(1.05);
+}
+
+#audioWarning {
+  font-size: 14px;
+  color: #ffbaba;
+}
+
+/* ONE MINUTE */
+
+#minute {
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  background:
+    radial-gradient(circle at center, rgba(80,90,130,.25), transparent 45%),
+    linear-gradient(180deg, #090914, #000);
+}
+
+.rain-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(120deg, transparent 45%, rgba(255,255,255,.08), transparent 55%);
+  background-size: 80px 160px;
+  animation: rainy 1.2s linear infinite;
+  opacity: .5;
+}
+
+#timer {
+  font-size: 100px;
+  letter-spacing: 4px;
+  text-shadow: 0 0 35px rgba(255,255,255,.35);
+}
+
+#message {
+  margin-top: 35px;
+  font-size: 31px;
+  max-width: 760px;
+  line-height: 1.5;
+  min-height: 90px;
+  opacity: .95;
+}
+
+/* FULL SCREEN WINDOW */
+
+#windowPage {
+  display: none;
+  position: relative;
+  background:
+    radial-gradient(circle at top left, rgba(70,90,120,.35), transparent 40%),
+    linear-gradient(180deg, #050814, #000);
+  overflow: hidden;
+}
+
+#windowPage.active {
+  display: block;
+}
+
+.topHint {
+  position: fixed;
+  top: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  font-size: 18px;
+  opacity: .85;
+  background: rgba(0,0,0,.35);
+  padding: 12px 24px;
+  border-radius: 999px;
+  backdrop-filter: blur(10px);
+}
+
+.rainContainer {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.drop {
+  position: absolute;
+  width: 2px;
+  height: 95px;
+  background: linear-gradient(transparent, rgba(255,255,255,.55), transparent);
+  opacity: .35;
+  animation: fall linear infinite;
+}
+
+.hiddenNote {
+  position: absolute;
+  color: rgba(255,255,255,.92);
+  font-family: "Comic Sans MS", cursive;
+  font-size: 25px;
+  max-width: 310px;
+  line-height: 1.45;
+  z-index: 1;
+  text-shadow: 0 0 18px rgba(255,255,255,.25);
+  filter: blur(2px);
+  opacity: .65;
+}
+
+.n1 { top: 14%; left: 7%; }
+.n2 { top: 32%; left: 38%; }
+.n3 { bottom: 15%; right: 8%; }
+.n4 { top: 18%; right: 9%; }
+.n5 { bottom: 18%; left: 9%; }
+.n6 { top: 55%; left: 18%; }
+.n7 { top: 46%; right: 17%; }
+.n8 { bottom: 35%; left: 45%; }
+.n9 { top: 72%; right: 35%; }
+.n10 { top: 8%; left: 43%; }
+.n11 { bottom: 8%; left: 35%; }
+.n12 { top: 63%; right: 5%; }
+
+#fog {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 10;
+  cursor: crosshair;
+}
+
+#voiceButton {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  display: none;
+}
+
+/* END */
+
+#ending {
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at center, #11152a, #000 70%);
+  position: relative;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 2s infinite alternate;
+}
+
+.ending-card {
+  z-index: 5;
+}
+
+#secretMessage {
+  margin-top: 25px;
+  font-size: 23px;
+  max-width: 680px;
+  line-height: 1.5;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rainy {
+  from { background-position: 0 -160px; }
+  to { background-position: 0 160px; }
+}
+
+@keyframes fall {
+  from { transform: translateY(-120px); }
+  to { transform: translateY(110vh); }
+}
+
+@keyframes twinkle {
+  from { opacity: .2; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.4); }
+}

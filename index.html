@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>One Minute With You</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<audio id="rainSound" loop preload="auto">
+<source src="rain.mp3">
+</audio>
+
+<audio id="voice" preload="auto">
+<source src="voice-message.mp3">
+</audio>
+
+<section id="intro" class="page active">
+  <div class="intro-card">
+    <p class="tiny">for ameer</p>
+    <h1>before today begins...</h1>
+    <p>I wanted to give you one minute that belongs only to you.</p>
+    <button onclick="startExperience()">enter, baee 🤍</button>
+    <p id="audioWarning"></p>
+  </div>
+</section>
+
+<section id="minute" class="page">
+  <div class="rain-bg"></div>
+  <div class="minute-box">
+    <div id="timer">01:00</div>
+    <div id="message">Happy birthday, Ameer.</div>
+  </div>
+</section>
+
+<section id="windowPage" class="page">
+  <div class="rainContainer"></div>
+
+  <div class="topHint">
+    wipe the screen... there are things hidden for you
+  </div>
+
+  <div class="hiddenNote n1">you make ordinary moments feel special.</div>
+  <div class="hiddenNote n2">thank you for being my peace.</div>
+  <div class="hiddenNote n3">your voice is my favorite sound.</div>
+  <div class="hiddenNote n4">i hope this year gives you everything you deserve.</div>
+  <div class="hiddenNote n5">i will always be cheering for you.</div>
+  <div class="hiddenNote n6">you calm parts of me you never even broke.</div>
+  <div class="hiddenNote n7">i’m so proud of the person you are becoming.</div>
+  <div class="hiddenNote n8">you make me feel seen in ways i can’t explain.</div>
+  <div class="hiddenNote n9">i hope Allah fills your life with barakah.</div>
+  <div class="hiddenNote n10">you are my favorite person, always.</div>
+  <div class="hiddenNote n11">i hope you smile today and mean it.</div>
+  <div class="hiddenNote n12">thank you for existing, ameer.</div>
+
+  <canvas id="fog"></canvas>
+
+  <button id="voiceButton" onclick="playVoice()">
+    listen to what i couldn’t write 🎙️
+  </button>
+</section>
+
+<section id="ending" class="page">
+  <div id="stars"></div>
+
+  <div class="ending-card">
+    <h1>happy birthday, ameer 🤍</h1>
+    <p>no matter how hard life rains...</p>
+    <p>i hope you always remember someone is here loving you this much.</p>
+
+    <button id="secretButton" onclick="secret()">baee 🐝</button>
+    <div id="secretMessage"></div>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
